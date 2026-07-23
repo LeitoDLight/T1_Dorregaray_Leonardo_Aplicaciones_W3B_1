@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Trabajador</title>
+</head>
+<body>
+
+<h1>Registro de Trabajador</h1>
+
+<form th:action="@{/trabajadores/guardar}" th:object="${trabajador}" method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Nombres:</label>
+    <input type="text" th:field="*{nombres}">
+    <span th:if="${#fields.hasErrors('nombres')}" th:errors="*{nombres}" style="color: red;"></span>
+    <br>
+
+    <label>Apellidos:</label>
+    <input type="text" th:field="*{apellidos}">
+    <span th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}" style="color: red;"></span>
+    <br>
+
+    <label>Cargo:</label>
+    <input type="text" th:field="*{cargo}">
+    <span th:if="${#fields.hasErrors('cargo')}" th:errors="*{cargo}" style="color: red;"></span>
+    <br>
+
+    <label>Salario:</label>
+    <input type="number" step="0.01" th:field="*{salario}">
+    <span th:if="${#fields.hasErrors('salario')}" th:errors="*{salario}" style="color: red;"></span>
+    <br>
+
+    <label>Estado:</label>
+    <select th:field="*{estado}">
+        <option value="Activo">Activo</option>
+        <option value="Inactivo">Inactivo</option>
+    </select>
+    <span th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}" style="color: red;"></span>
+    <br><br>
+
+    <button type="submit">Guardar</button>
+    <a th:href="@{/trabajadores}">Cancelar</a>
+
+</form>
+
+</body>
+</html>

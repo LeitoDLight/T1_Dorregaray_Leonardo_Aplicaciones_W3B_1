@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Trabajadores</title>
+</head>
+<body>
+
+<h1>Listado de Trabajadores</h1>
+
+<form th:action="@{/trabajadores}" method="get">
+    <input type="text" name="texto" th:value="${texto}" placeholder="Buscar por nombre, apellido o cargo">
+    <button type="submit">Buscar</button>
+    <a th:href="@{/trabajadores}">Limpiar</a>
+</form>
+
+<!-- Mensajes de exito o error -->
+<div th:if="${mensajeExito}" th:text="${mensajeExito}" style="color: green;"></div>
+<div th:if="${mensajeError}" th:text="${mensajeError}" style="color: red;"></div>
+
+<!-- Boton para ir al formulario de registro -->
+<a th:href="@{/trabajadores/nuevo}">Nuevo trabajador</a>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombres</th>
+        <th>Apellidos</th>
+        <th>Cargo</th>
+        <th>Salario</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="trabajador : ${trabajadores}">
+        <td th:text="${trabajador.id}"></td>
+        <td th:text="${trabajador.nombres}"></td>
+        <td th:text="${trabajador.apellidos}"></td>
+        <td th:text="${trabajador.cargo}"></td>
+        <td th:text="${trabajador.salario}"></td>
+        <td th:text="${trabajador.estado}"></td>
+        <td>
+            <a th:href="@{/trabajadores/editar/{id}(id=${trabajador.id})}">Editar</a>
+            |
+            <a th:href="@{/trabajadores/eliminar/{id}(id=${trabajador.id})}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
